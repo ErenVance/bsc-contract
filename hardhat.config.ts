@@ -1,0 +1,70 @@
+import "@nomicfoundation/hardhat-toolbox";
+import "@nomicfoundation/hardhat-verify";
+import "@openzeppelin/hardhat-upgrades";
+import "dotenv/config";
+import type { HardhatUserConfig } from "hardhat/config";
+
+// Get accounts from private key
+function getAccounts(): string[] | undefined {
+  if (!process.env.PRIVATE_KEY) return undefined;
+  return [process.env.PRIVATE_KEY];
+}
+
+const config: HardhatUserConfig = {
+  paths: {
+    sources: "./src",
+    tests: "./test",
+    cache: "./cache",
+    artifacts: "./artifacts",
+  },
+  solidity: {
+    compilers: [
+      {
+        version: "0.8.27",
+        settings: {
+          viaIR: true,
+          evmVersion: "cancun",
+          optimizer: { enabled: true, runs: 2000 },
+          metadata: { bytecodeHash: "ipfs" },
+        },
+      },
+    ],
+  },
+  networks: {
+    hardhat: {
+      chainId: 31337,
+    },
+    localhost: {
+      url: "http://127.0.0.1:8545",
+      chainId: 31337,
+    },
+    bscMainnet: {
+      url: process.env.BSC_RPC_URL || "https://bsc-dataseed1.binance.org",
+      chainId: 56,
+      accounts: getAccounts(),
+    },
+    sepolia: {
+      url: process.env.SEPOLIA_RPC_URL || "https://rpc.sepolia.org",
+      chainId: 11155111,
+      accounts: getAccounts(),
+    },
+  },
+  etherscan: {
+    apiKey: {
+      bscMainnet: process.env.BSCSCAN_API_KEY || "",
+      sepolia: process.env.ETHERSCAN_API_KEY || "",
+    },
+    customChains: [
+      {
+        network: "bscMainnet",
+        chainId: 56,
+        urls: {
+          apiURL: "https://api.bscscan.com/api",
+          browserURL: "https://bscscan.com",
+        },
+      },
+    ],
+  },
+};
+
+export default config;

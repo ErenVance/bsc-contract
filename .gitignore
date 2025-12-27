@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+
+# Build artifacts
+artifacts/
+cache/
+typechain-types/
+
+# Deployment state
+deployment-state.*.json
+
+# Environment
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# Coverage
+coverage/
+coverage.json
+
+# Misc
+*.log
