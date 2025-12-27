@@ -25,7 +25,8 @@ const config: HardhatUserConfig = {
           viaIR: true,
           evmVersion: "cancun",
           optimizer: { enabled: true, runs: 2000 },
-          metadata: { bytecodeHash: "ipfs" },
+          metadata: { bytecodeHash: "ipfs", useLiteralContent: true },
+          debug: { revertStrings: "debug" },
         },
       },
     ],
@@ -48,6 +49,9 @@ const config: HardhatUserConfig = {
       chainId: 11155111,
       accounts: getAccounts(),
     },
+  },
+  sourcify: {
+    enabled: true,
   },
   etherscan: {
     apiKey: {
