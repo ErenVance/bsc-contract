@@ -17,6 +17,7 @@ A DeFi game built on **BNB Smart Chain (BSC)** using the EIP-2535 Diamond Standa
 | Network | Chain ID | Description |
 |---------|----------|-------------|
 | **BNB Smart Chain Mainnet** | 56 | Production deployment |
+| **BNB Smart Chain Testnet** | 97 | Test deployment |
 | Sepolia | 11155111 | Testnet deployment |
 | Localhost | 31337 | Local development |
 
@@ -57,6 +58,43 @@ A DeFi game built on **BNB Smart Chain (BSC)** using the EIP-2535 Diamond Standa
 | OperationsFacet | `0x701c8Db5dfa030b64e2f62c4Fc9d1F27B7D5c918` | ✅ |
 
 > All contracts verified on [Sourcify](https://repo.sourcify.dev/contracts/full_match/56/) | [View on BscScan](https://bscscan.com/address/0x10aa928b98E92D88723c31f6B387cFAa14D1EcD8)
+
+### BNB Smart Chain Testnet (Chain ID: 97)
+
+**Core Contracts**
+
+| Contract | Address | Verified |
+|----------|---------|----------|
+| United Stables (U) | `0x2Ae938053c112Bd81042043945d142e208b50a66` | ✅ |
+| Diamond (Main Proxy) | `0x6FbdDAC50F7C34A877Fc175637552069D6370B3d` | ✅ |
+| DiamondCutFacet | `0xc0279563b9e4B619b399dD9f640b844811cfD089` | ✅ |
+| DiamondInit | `0xFafD76960C0da95c85437C055Be5567F12EFEfB7` | ✅ |
+
+**Vault Contracts (UUPS Proxy)**
+
+| Contract | Proxy Address | Implementation |
+|----------|---------------|----------------|
+| GameVault | `0x611A2dbAB17ebdbDDBB65C6f1B4688C0d570bD7c` | `0xc501afc84bb94bb7e1c468ffe011f9d27f6bc7dc` ✅ |
+| OperationsVault | `0x1B88133761fF268b5D0B0e368209De0E47F680D8` | `0xc501afc84bb94bb7e1c468ffe011f9d27f6bc7dc` ✅ |
+
+**Diamond Facets**
+
+| Facet | Address | Verified |
+|-------|---------|----------|
+| DiamondLoupeFacet | `0x7ed17e54e6d1988749cB6114C29DD3B2A0BD5dd4` | ✅ |
+| OwnershipFacet | `0x16bc427DDcee1b6C1dCDF38b86fe5f0cEe378b06` | ✅ |
+| PurchaseFacet | `0x411C3B756dCC753aD850A0415c087D4674F0d557` | ✅ |
+| RewardFacet | `0xbFB48BbA2fe4881187364dd7Cf6855c11C307d8A` | ✅ |
+| AdminFacet | `0x82c1b700782dee8f4cf18699918a2C14B89bF3CA` | ✅ |
+| LifecycleFacet | `0x554Aa1E6c9732CcbAC8F027243e33cEC27137De1` | ✅ |
+| ViewFacet | `0x122F463B24ef054990bb6713Bd4807A26C217187` | ✅ |
+| ReinvestFacet | `0x356966538B2D76A799AD6F22C2a88Ae4b6524D8C` | ✅ |
+| ExitFacet | `0x59cEDa9C20DBECAe24F9B7ecab96Ea41c786b242` | ✅ |
+| CandyTapFacet | `0x3b05461b27D34cA0EA146C824FE89A1fADfd57F7` | ✅ |
+| FundraisingFacet | `0xc45044bE3283ac303f10C25c204d03616C96C8C7` | ✅ |
+| OperationsFacet | `0x7560A35E0c0C17040Ffd337677598A1e881D8060` | ✅ |
+
+
 
 ### Sepolia Testnet (Chain ID: 11155111)
 

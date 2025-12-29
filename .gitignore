@@ -26,3 +26,16 @@ coverage.json
 
 # Misc
 *.log
+
+# Generated Scripts
+verify_contracts.sh
+
+# OpenZeppelin
+.openzeppelin/unknown-*.json
+
+# Hardhat
+hardhat-network-dbs/
+
+# Verification artifacts (optional, keeping for now but listing here)
+# verification/
+
